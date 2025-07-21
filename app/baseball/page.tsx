@@ -1190,7 +1190,7 @@ export default function BaseballSearchPage() {
                       </div>
                       <div>
                         <div className="flex items-center gap-1">
-                          <span>
+                          <span className="capitalize">
                             {athlete.firstName} {athlete.lastName}
                           </span>
                           {athlete.isVerified && <CheckCircle className="h-3 w-3 text-green-600" />}

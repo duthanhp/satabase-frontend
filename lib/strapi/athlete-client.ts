@@ -190,9 +190,9 @@ export async function getAthleteByUserDocumentId(userDocumentId: string): Promis
 }
 
 // Utility functions
-export function getAthleteProfilePhotoUrl(profilePhoto: any): string {
+export function getAthleteProfilePhotoUrl(profilePhoto: any): string | null {
   if (profilePhoto?.url) {
     return profilePhoto.url.startsWith("http") ? profilePhoto.url : `${STRAPI_URL}${profilePhoto.url}`
   }
-  return "/placeholder.svg?height=200&width=200"
+  return null // Return null so fallback works in baseball page
 }
