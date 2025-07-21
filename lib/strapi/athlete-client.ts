@@ -196,3 +196,10 @@ export function getAthleteProfilePhotoUrl(profilePhoto: any): string | null {
   }
   return null // Return null so fallback works in baseball page
 }
+
+export function getAthleteVideoUrl(video: any): string | null {
+  if (video?.url) {
+    return video.url.startsWith("http") ? video.url : `${STRAPI_URL}${video.url}`
+  }
+  return null
+}
