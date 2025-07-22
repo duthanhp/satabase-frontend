@@ -18,6 +18,7 @@ import {
   MousePointerClick,
   MessagesSquare,
   BarChart2,
+  GraduationCap,
 } from "lucide-react"
 import { PageHeader } from "@/components/page-header"
 import { useAuth } from "@/components/auth-provider"
@@ -31,11 +32,11 @@ const pricingTiers = [
     name: "Single Showcase",
     price: "$75",
     period: "One-time Payment",
-    description: "Perfect for trying out your first showcase event",
+    description: "Perfect for trying out your first showcase",
     features: [
       { icon: <Ticket className="h-4 w-4" />, text: "1 Showcase Ticket + Pro Workout" },
       { icon: <Users className="h-4 w-4" />, text: "Bio Page on Statabase" },
-      { icon: <Phone className="h-4 w-4" />, text: "30min Recruiting Consult" },
+      { icon: <Phone className="h-4 w-4" />, text: "30min Recruiting Assessment" },
     ],
     cta: "Get Started",
     url: "https://buy.stripe.com/aFabJ21sM8EP4kx9ou1Nu03",
@@ -49,7 +50,6 @@ const pricingTiers = [
     description: "Get verified and showcase your skills",
     features: [
       { icon: <Ticket className="h-4 w-4" />, text: "2 Showcase Tickets + Pro Workouts" },
-      { icon: <Phone className="h-4 w-4" />, text: "30min Recruiting Consult" },
       { icon: <ShieldCheck className="h-4 w-4" />, text: "Verified Stats on Profile" },
       { icon: <Video className="h-4 w-4" />, text: "Upload Videos to Profile" },
       { icon: <MousePointerClick className="h-4 w-4" />, text: "Social Media Links on Profile" },
@@ -63,12 +63,11 @@ const pricingTiers = [
     name: "Starter Membership",
     price: "$395",
     period: "Annual Payment",
-    description: "Complete package with ongoing support",
+    description: "Get started with personalized recruitment coaching",
     features: [
       { icon: <Ticket className="h-4 w-4" />, text: "2 Showcase Tickets + Pro Workouts" },
-      { icon: <Phone className="h-4 w-4" />, text: "2 Recruiting Video Calls" },
-      { icon: <MessagesSquare className="h-4 w-4" />, text: "Email Recruitment Support" },
-      { icon: <BarChart2 className="h-4 w-4" />, text: "Scouting Report" },
+      { icon: <Phone className="h-4 w-4" />, text: "1 Recruitment Coaching Call" },
+      { icon: <BarChart2 className="h-4 w-4" />, text: "Personal Scouting Report" },
       { icon: <ShieldCheck className="h-4 w-4" />, text: "Verified Stats on Profile" },
       { icon: <Video className="h-4 w-4" />, text: "Upload Videos to Profile" },
       { icon: <MousePointerClick className="h-4 w-4" />, text: "Social Media Links on Profile" },
@@ -76,7 +75,7 @@ const pricingTiers = [
     ],
     cta: "Get Started",
     url: "https://buy.stripe.com/14AcN67Ra8EP04h0RY1Nu01",
-    popular: true,
+    popular: false,
     paymentPlan: true,
   },
   {
@@ -86,9 +85,10 @@ const pricingTiers = [
     description: "Premium service with maximum exposure",
     features: [
       { icon: <Ticket className="h-4 w-4" />, text: "2 Showcase Tickets + Pro Workouts" },
-      { icon: <Phone className="h-4 w-4" />, text: "3 Recruiting Video Calls + Academic Consult" },
-      { icon: <MessagesSquare className="h-4 w-4" />, text: "Email + Phone Recruitment Support" },
-      { icon: <BarChart2 className="h-4 w-4" />, text: "Scouting Report" },
+      { icon: <Phone className="h-4 w-4" />, text: "4 Recruitment Coaching Calls" },
+      { icon: <GraduationCap className="h-4 w-4" />, text: "Academic Scholarship Consult" },
+      { icon: <MessagesSquare className="h-4 w-4" />, text: "Email + Phone access to your Recruitment Coach" },
+      { icon: <BarChart2 className="h-4 w-4" />, text: "Personal Scouting Report" },
       { icon: <ShieldCheck className="h-4 w-4" />, text: "Verified Stats on Profile" },
       { icon: <Video className="h-4 w-4" />, text: "Upload Videos to Profile" },
       { icon: <MousePointerClick className="h-4 w-4" />, text: "Social Media + Gamechanger Links on Profile" },
@@ -96,7 +96,7 @@ const pricingTiers = [
     ],
     cta: "Get Started",
     url: "https://buy.stripe.com/eVq6oI8Ve5sDg3f1W21Nu00",
-    popular: false,
+    popular: true,
     paymentPlan: true,
   },
 ]
@@ -120,18 +120,17 @@ const comparisonFeatures = [
     ],
   },
   {
-    category: "Recruiting Support",
+    category: "Recruitment Guidance",
     features: [
       {
-        name: "Recruiting Consultation",
-        single: "30min",
-        verified: "30min",
-        starter: "2 Video Calls",
-        allstar: "3 Video Calls",
+        name: "Recruitment Coaching Calls",
+        single: false,
+        verified: false,
+        starter: "1 Video Calls",
+        allstar: "4 Video Calls",
       },
-      { name: "Scouting Report", single: false, verified: false, starter: true, allstar: true },
-      { name: "Academic Consultation", single: false, verified: false, starter: false, allstar: true },
-      { name: "Email Recruitment Support", single: false, verified: false, starter: true, allstar: true },
+      { name: "Personal Scouting Report", single: false, verified: false, starter: true, allstar: true },
+      { name: "Academic Scholarship Consultation", single: false, verified: false, starter: false, allstar: true },
       { name: "Email + Phone Recruitment Support", single: false, verified: false, starter: false, allstar: true },
     ],
   },
@@ -342,7 +341,7 @@ const handleGetStarted = async (tierName: string) => {
       )} */}
 
       {/* Hero Section */}
-      <section className="relative py-20 overflow-hidden">
+      <section className="relative pt-20 pb-5 overflow-hidden">
         {/* Background with subtle pattern */}
         <div className="absolute inset-0 bg-gradient-to-b from-[#002A5C] to-black"></div>
 

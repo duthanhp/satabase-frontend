@@ -6,7 +6,7 @@ export default function Footer() {
   return (
     <footer className="border-t border-border bg-black">
       <div className="container py-8 md:py-12">
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
           <div className="space-y-4">
             <Link href="/" className="flex items-center gap-2">
               <Image
@@ -64,6 +64,21 @@ export default function Footer() {
               <li>
                 <Link href="/pricing" className="text-sm text-muted-foreground hover:text-foreground">
                   Buy My Ticket
+                </Link>
+              </li>
+            </ul>
+          </div>
+          <div>
+            <h3 className="text-sm font-medium mb-4">For Recruiters</h3>
+            <ul className="space-y-2">
+              <li>
+                <Link href="/signup" className="text-sm text-muted-foreground hover:text-foreground">
+                  Sign Up
+                </Link>
+              </li>
+              <li>
+                <Link href="https://statabase.promotekit.com/" className="text-sm text-muted-foreground hover:text-foreground">
+                  Refer an Athlete
                 </Link>
               </li>
             </ul>
