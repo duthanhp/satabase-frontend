@@ -1,5 +1,5 @@
 // lib/strapi/athlete-client.ts - Public functions and utilities (client-safe)
-import { STRAPI_URL } from "../constants/client"
+import { STRAPI_URL } from "@/lib/constants/client"
 import type { AthleteProfile } from "../../types/strapi/athlete"
 
 // Public read functions (no authentication required)

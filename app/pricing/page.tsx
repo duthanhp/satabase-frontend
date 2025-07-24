@@ -62,7 +62,7 @@ const pricingTiers = [
   {
     name: "Starter Membership",
     price: "$395",
-    period: "Annual Payment",
+    period: "Annual payment or $45/mon",
     description: "Get started with personalized recruitment coaching",
     features: [
       { icon: <Ticket className="h-4 w-4" />, text: "2 Showcase Tickets + Pro Workouts" },
@@ -76,12 +76,12 @@ const pricingTiers = [
     cta: "Get Started",
     url: "https://buy.stripe.com/14AcN67Ra8EP04h0RY1Nu01",
     popular: false,
-    paymentPlan: true,
+    paymentPlan: false,
   },
   {
     name: "All-Star Membership",
     price: "$695",
-    period: "Annual Payment",
+    period: "Annual payment or $75/mon",
     description: "Premium service with maximum exposure",
     features: [
       { icon: <Ticket className="h-4 w-4" />, text: "2 Showcase Tickets + Pro Workouts" },
@@ -97,7 +97,7 @@ const pricingTiers = [
     cta: "Get Started",
     url: "https://buy.stripe.com/eVq6oI8Ve5sDg3f1W21Nu00",
     popular: true,
-    paymentPlan: true,
+    paymentPlan: false,
   },
 ]
 
@@ -366,7 +366,7 @@ const handleGetStarted = async (tierName: string) => {
             {pricingTiers.map((tier, index) => (
               <Card
                 key={tier.name}
-                className={`relative h-full flex flex-col border-0 shadow-lg ${tier.popular ? "ring-2 ring-[#0A50D3] scale-105" : ""}`}
+                className={`relative flex flex-col border-0 shadow-lg ${tier.popular ? "ring-2 ring-[#0A50D3] scale-105" : ""}`}
               >
                 {tier.popular && (
                   <div className="absolute -top-4 left-1/2 transform -translate-x-1/2">
