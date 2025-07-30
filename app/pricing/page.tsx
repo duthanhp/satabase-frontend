@@ -64,7 +64,7 @@ const pricingTiers = [
     stripePriceId: STRIPE_PRICE_VERIFIED_PROFILE,
     popular: false,
     paymentPlan: false,
-    isRecurring: false,
+    isRecurring: true,
   },
   {
     name: "Starter Membership",
