@@ -22,10 +22,15 @@ import {
 } from "lucide-react"
 import { PageHeader } from "@/components/page-header"
 import { useAuth } from "@/components/auth-provider"
-//import { loadStripe } from "@stripe/stripe-js"
+import { loadStripe } from "@stripe/stripe-js"
 
 // Pre-load Stripe to avoid delay
-//const stripePromise = loadStripe(process.env.NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY!)
+const stripePromise = loadStripe(process.env.NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY!)
+
+const STRIPE_PRICE_SINGLE_SHOWCASE = process.env.NEXT_PUBLIC_STRIPE_PRICE_SINGLE_SHOWCASE!;
+const STRIPE_PRICE_VERIFIED_PROFILE = process.env.NEXT_PUBLIC_STRIPE_PRICE_VERIFIED_PROFILE!;
+const STRIPE_PRICE_STARTER_MEMBERSHIP = process.env.NEXT_PUBLIC_STRIPE_PRICE_STARTER_MEMBERSHIP!;
+const STRIPE_PRICE_ALL_STAR_MEMBERSHIP = process.env.NEXT_PUBLIC_STRIPE_PRICE_ALL_STAR_MEMBERSHIP!;
 
 const pricingTiers = [
   {
@@ -39,9 +44,10 @@ const pricingTiers = [
       { icon: <Phone className="h-4 w-4" />, text: "30min Recruiting Assessment" },
     ],
     cta: "Get Started",
-    url: "https://buy.stripe.com/aFabJ21sM8EP4kx9ou1Nu03",
+    stripePriceId: STRIPE_PRICE_SINGLE_SHOWCASE,
     popular: false,
     paymentPlan: false,
+    isRecurring: false,
   },
   {
     name: "Verified Profile Pack",
@@ -55,9 +61,10 @@ const pricingTiers = [
       { icon: <MousePointerClick className="h-4 w-4" />, text: "Social Media Links on Profile" },
     ],
     cta: "Get Started",
-    url: "https://buy.stripe.com/4gM9AUfjC2gr4kx8kq1Nu02",
+    stripePriceId: STRIPE_PRICE_VERIFIED_PROFILE,
     popular: false,
     paymentPlan: false,
+    isRecurring: true,
   },
   {
     name: "Starter Membership",
@@ -74,9 +81,10 @@ const pricingTiers = [
       { icon: <Shirt className="h-4 w-4" />, text: "Apparel Pack (Shirt, Shorts)" },
     ],
     cta: "Get Started",
-    url: "https://buy.stripe.com/14AcN67Ra8EP04h0RY1Nu01",
+    stripePriceId: STRIPE_PRICE_STARTER_MEMBERSHIP,
     popular: false,
     paymentPlan: false,
+    isRecurring: true,
   },
   {
     name: "All-Star Membership",
@@ -95,9 +103,10 @@ const pricingTiers = [
       { icon: <Shirt className="h-4 w-4" />, text: "Premium Apparel Pack" },
     ],
     cta: "Get Started",
-    url: "https://buy.stripe.com/eVq6oI8Ve5sDg3f1W21Nu00",
+    stripePriceId: STRIPE_PRICE_ALL_STAR_MEMBERSHIP,
     popular: true,
     paymentPlan: false,
+    isRecurring: true,
   },
 ]
 
@@ -150,6 +159,26 @@ export default function PricingPage() {
   //const [membershipTiers, setMembershipTiers] = useState<any[]>([])
   const [error, setError] = useState<string | null>(null)
 
+  const handleGetStarted = async (stripePriceId: string, isRecurring: boolean) => {
+    if (!user || !user.email) {
+      window.location.href = "/signup?type=athlete"
+      return
+    }
+    try {
+      const response = await fetch("/api/create-checkout-session", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ stripePriceId, userEmail: user.email, isRecurring }),
+      })
+      const data = await response.json()
+      if (!response.ok || !data.sessionId) throw new Error(data.error || "Checkout failed")
+      const stripe = await stripePromise
+      await stripe?.redirectToCheckout({ sessionId: data.sessionId })
+    } catch (err) {
+      alert("Checkout failed. Please try again.")
+    }
+  }
+
   /*useEffect(() => {
     async function fetchMembershipTiers() {
       try {
@@ -176,144 +205,6 @@ export default function PricingPage() {
     "Starter Membership": "Starter Membership - Annual Payment",
     "All-Star Membership": "All-Star Membership - Annual Payment",
   }
-
-const handleGetStarted = async (tierName: string) => {
-  console.log("=== Get Started clicked ===")
-  console.log("Tier name:", tierName)
-  console.log("User authenticated:", isAuthenticated)
-  console.log("Is athlete:", isAthlete)
-  console.log("User object:", user)
-  console.log("Membership tiers loaded:", membershipTiers.length)
-
-  if (!isAuthenticated || !isAthlete) {
-    console.log("Redirecting to signup - not authenticated or not athlete")
-    window.location.href = "/signup?type=athlete"
-    return
-  }
-
-  if (membershipTiers.length === 0) {
-    console.error("No membership tiers loaded yet")
-    setError("Membership tiers are still loading. Please wait a moment and try again.")
-    return
-  }
-
-  const mappedTierName = tierMapping[tierName as keyof typeof tierMapping]
-  console.log("Mapped tier name:", mappedTierName)
-  console.log(
-    "Available membership tiers:",
-    membershipTiers.map((t) => t.tierName),
-  )
-
-  const membershipTier = membershipTiers.find((tier) => tier.tierName === mappedTierName)
-  console.log("Found membership tier:", membershipTier)
-
-  if (!membershipTier) {
-    console.error("Membership tier not found:", mappedTierName)
-    console.error(
-      "Available tiers:",
-      membershipTiers.map((t) => t.tierName),
-    )
-    setError(
-      `Membership tier "${tierName}" not found. Available tiers: ${membershipTiers.map((t) => t.tierName).join(", ")}`,
-    )
-    return
-  }
-
-  const userDocumentId = user?.documentId || user?.id
-  console.log("User document ID:", userDocumentId)
-
-  if (!userDocumentId) {
-    setError("User ID not found. Please try logging out and back in.")
-    return
-  }
-
-  setLoadingCheckout(tierName)
-  setError(null)
-
-  try {
-    console.log("=== Starting checkout process ===")
-    console.log("Tier:", tierName)
-    console.log("Membership tier document ID:", membershipTier.documentId)
-    console.log("User document ID:", userDocumentId)
-
-    // Create checkout session
-    const response = await fetch("/api/create-checkout-session", {
-      method: "POST",
-      headers: {
-        "Content-Type": "application/json",
-      },
-      body: JSON.stringify({
-        membershipTierDocumentId: membershipTier.documentId,
-        userDocumentId: userDocumentId,
-      }),
-    })
-
-    console.log("Checkout API response status:", response.status)
-
-    // Check if response is ok
-    if (!response.ok) {
-      let errorData
-      try {
-        errorData = await response.json()
-      } catch {
-        errorData = { error: `HTTP ${response.status}` }
-      }
-      console.error("Checkout session creation failed:", errorData)
-      throw new Error(errorData.details || errorData.error || "Failed to create checkout session")
-    }
-
-    // Parse response
-    let data
-    try {
-      data = await response.json()
-      console.log("Checkout session data:", data)
-    } catch (parseError) {
-      console.error("Failed to parse checkout response:", parseError)
-      throw new Error("Invalid response from server")
-    }
-
-    if (!data.sessionId) {
-      console.error("No session ID in response:", data)
-      throw new Error("No session ID returned from server")
-    }
-
-    console.log("=== Loading Stripe ===")
-    // Get Stripe instance
-    const stripe = await stripePromise
-    if (!stripe) {
-      console.error("Stripe failed to load")
-      throw new Error("Failed to load Stripe")
-    }
-    console.log("Stripe loaded successfully")
-
-    console.log("=== Redirecting to Stripe ===")
-    console.log("Session ID:", data.sessionId)
-
-    // Add a small delay to ensure everything is ready
-    await new Promise((resolve) => setTimeout(resolve, 100))
-
-    // Redirect to Stripe
-    const result = await stripe.redirectToCheckout({
-      sessionId: data.sessionId,
-    })
-
-    console.log("Stripe redirect result:", result)
-
-    if (result.error) {
-      console.error("Stripe redirect error:", result.error)
-      throw new Error(result.error.message || "Failed to redirect to Stripe")
-    }
-
-    // If we get here, something went wrong because redirect should have happened
-    console.error("Stripe redirect completed but we're still here - this shouldn't happen")
-  } catch (error) {
-    console.error("=== Checkout error ===", error)
-    const errorMessage = error instanceof Error ? error.message : "Unknown error occurred"
-    setError(`Failed to start checkout: ${errorMessage}`)
-  } finally {
-    setLoadingCheckout(null)
-  }
-}
 */
 
   return (
@@ -395,11 +286,9 @@ const handleGetStarted = async (tierName: string) => {
                 </CardContent>
 
                 <CardFooter className="pt-4 flex flex-col space-y-3">
-                  <Link href={tier.url}>
-                    <Button className="w-full" variant={tier.popular ? "accent" : "default"}>
-                      {tier.cta}
-                    </Button>
-                  </Link>
+                  <Button className="w-full" variant={tier.popular ? "accent" : "default"} onClick={() => handleGetStarted(tier.stripePriceId, tier.isRecurring)}>
+                    {tier.cta}
+                  </Button>
 
                   {tier.paymentPlan && (
                     <div className="w-full p-2 bg-muted/50 rounded-lg">

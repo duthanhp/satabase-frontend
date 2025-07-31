@@ -18,7 +18,7 @@ export default function PurchaseSuccessPage() {
 
     // Optional: redirect after delay
     const timeout = setTimeout(() => {
-      router.push('/signup') // Or `/login`
+      router.push('/pricing') // Redirect to dashboard instead of signup
     }, 3000)
 
     return () => clearTimeout(timeout)
